@@ -1,0 +1,20 @@
+# Deny-by-default: ignore everything, then allowlist what to track.
+# This keeps machine-local state (history, sessions, cache, memory,
+# telemetry, etc.) out of version control automatically.
+*
+
+# --- Tracked files ---
+!.gitignore
+!README.md
+!CLAUDE.md
+!settings.json
+
+# Skills
+!skills/
+!skills/**
+
+# Future: uncomment as you add custom commands or hooks
+# !commands/
+# !commands/**
+# !hooks/
+# !hooks/**
