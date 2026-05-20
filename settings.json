@@ -1,14 +1,93 @@
 {
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "NODE_EXTRA_CA_CERTS": "/Library/Application Support/DockerIT/internal-root-ca.pem"
   },
-  "model": "opus[1m]",
+  "permissions": {
+    "allow": [
+      "Bash(gh *)"
+    ],
+    "ask": [
+      "Bash(*gh pr comment*)",
+      "Bash(*gh pr review*)",
+      "Bash(*gh pr create*)",
+      "Bash(*gh pr edit*)",
+      "Bash(*gh pr merge*)",
+      "Bash(*gh pr close*)",
+      "Bash(*gh pr reopen*)",
+      "Bash(*gh pr ready*)",
+      "Bash(*gh pr lock*)",
+      "Bash(*gh pr unlock*)",
+      "Bash(*gh pr revert*)",
+      "Bash(*gh pr update-branch*)",
+      "Bash(*gh issue comment*)",
+      "Bash(*gh issue create*)",
+      "Bash(*gh issue edit*)",
+      "Bash(*gh issue close*)",
+      "Bash(*gh issue reopen*)",
+      "Bash(*gh issue delete*)",
+      "Bash(*gh issue lock*)",
+      "Bash(*gh issue unlock*)",
+      "Bash(*gh issue pin*)",
+      "Bash(*gh issue unpin*)",
+      "Bash(*gh issue transfer*)",
+      "Bash(*gh release create*)",
+      "Bash(*gh release edit*)",
+      "Bash(*gh release delete*)",
+      "Bash(*gh release upload*)",
+      "Bash(*gh release delete-asset*)",
+      "Bash(*gh gist create*)",
+      "Bash(*gh gist edit*)",
+      "Bash(*gh gist delete*)",
+      "Bash(*gh repo create*)",
+      "Bash(*gh repo edit*)",
+      "Bash(*gh repo delete*)",
+      "Bash(*gh repo archive*)",
+      "Bash(*gh repo unarchive*)",
+      "Bash(*gh repo rename*)",
+      "Bash(*gh repo fork*)",
+      "Bash(*gh repo sync*)",
+      "Bash(*gh run rerun*)",
+      "Bash(*gh run cancel*)",
+      "Bash(*gh run delete*)",
+      "Bash(*gh workflow enable*)",
+      "Bash(*gh workflow disable*)",
+      "Bash(*gh label create*)",
+      "Bash(*gh label edit*)",
+      "Bash(*gh label delete*)",
+      "Bash(*gh label clone*)",
+      "Bash(*gh secret set*)",
+      "Bash(*gh secret delete*)",
+      "Bash(*gh variable set*)",
+      "Bash(*gh variable delete*)",
+      "Bash(*gh auth login*)",
+      "Bash(*gh auth logout*)",
+      "Bash(*gh auth refresh*)",
+      "Bash(*gh auth setup-git*)",
+      "Bash(*gh config set*)",
+      "Bash(*gh cache delete*)",
+      "Bash(gh api *-X*)",
+      "Bash(gh api *--method*)",
+      "Bash(gh api *-f *)",
+      "Bash(gh api *-F *)",
+      "Bash(gh api *--field *)",
+      "Bash(gh api *--raw-field *)",
+      "Bash(gh api *--input *)",
+      "Bash(gh api graphql*)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)"
+    ],
+    "defaultMode": "auto"
+  },
   "enabledPlugins": {
     "code-simplifier@claude-plugins-official": true,
     "slack@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
     "visual-explainer@visual-explainer-marketplace": true,
-    "skill-codex@skill-codex": true
+    "skill-codex@skill-codex": true,
+    "warp@claude-code-warp": true
   },
   "extraKnownMarketplaces": {
     "visual-explainer-marketplace": {
@@ -22,21 +101,21 @@
         "source": "github",
         "repo": "skills-directory/skill-codex"
       }
+    },
+    "claude-code-warp": {
+      "source": {
+        "source": "github",
+        "repo": "warpdotdev/claude-code-warp"
+      }
     }
-  },
-  "permissions": {
-    "deny": [
-      "Bash(gh pr comment*)",
-      "Bash(gh pr review*)",
-      "Bash(gh issue comment*)",
-      "Bash(*gh pr comment*)",
-      "Bash(*gh pr review*)",
-      "Bash(*gh issue comment*)"
-    ]
   },
   "sandbox": {
     "enabled": false
   },
   "alwaysThinkingEnabled": true,
-  "skipDangerousModePermissionPrompt": true
+  "effortLevel": "xhigh",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark-daltonized",
+  "skipAutoPermissionPrompt": true,
+  "model": "opus"
 }

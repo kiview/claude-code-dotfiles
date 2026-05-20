@@ -26,3 +26,8 @@ When creating pull requests, omit the "Test plan" section, unless you have speci
 When making changes to a PR, make sure the PR description is up to date and reflects the current state of the PR and also changes made.
 Always ask the user whether to answers to PR comments first.
 Whenever messages or comments on a PR are authored and submitted by you, make sure you explicitly state it as "Authored and posted by Claude".
+After making changes to a PR, always update the PR title and description to reflect the current state before moving on.
+
+## CI Debugging
+
+When debugging CI issues, minimize the feedback loop — create standalone lightweight workflows rather than running full build pipelines. Skip unnecessary dependencies (builds, tests) when only diagnostics are needed.
